@@ -1,0 +1,21 @@
+version: 2
+
+# Dependabot defaults to the repository's default branch, which is `master`.
+# `.github/workflows/branch-policy.yml` only accepts PRs into `master` that come
+# from `staging`, so those PRs fail `Enforce promotion chain` and can never be
+# merged — security updates pile up silently while looking healthy.
+#
+# Targeting `dev` puts updates at the bottom of the promotion chain, where they
+# ride the normal dev → staging → master path like any other change.
+updates:
+  - package-ecosystem: cargo
+    directory: "/"
+    target-branch: "dev"
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    target-branch: "dev"
+    schedule:
+      interval: weekly
