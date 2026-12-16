@@ -1,0 +1,14 @@
+direction: down
+flow: "" {
+  shape: sequence_diagram
+  app: "Pinkha\niPhone · iPad" {class: reader}
+  proxy: "notion-proxy\nholds client_secret" {class: source}
+  notion: "Notion" {class: tool}
+  app -> notion: "1 · open the Notion sign-in page" {class: arrow}
+  notion -> proxy: "2 · GET /oauth/callback?code=…" {class: arrow}
+  proxy -> app: "3 · redirect to pinkha://oauth/notion?code=…" {class: arrow}
+  app -> proxy: "4 · POST /oauth/token, signed with HMAC" {class: arrow-gold}
+  proxy -> notion: "5 · code + client_id + client_secret" {class: arrow-gold}
+  notion -> proxy: "6 · access token" {class: arrow}
+  proxy -> app: "7 · access token, kept nowhere on the server" {class: arrow-gold}
+}
